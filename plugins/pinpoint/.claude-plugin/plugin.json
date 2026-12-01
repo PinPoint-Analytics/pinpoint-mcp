@@ -1,0 +1,13 @@
+{
+  "name": "pinpoint",
+  "displayName": "Pinpoint",
+  "version": "1.0.0",
+  "description": "Explore historical construction bids, compare material prices, and prepare and review estimates in Pinpoint.",
+  "author": { "name": "PinPoint Analytics, Inc.", "url": "https://www.pinpointanalytics.ai" },
+  "homepage": "https://app.pinpointanalytics.ai",
+  "repository": "https://github.com/PinPoint-Analytics/pinpoint-mcp",
+  "keywords": ["construction", "bids", "estimating", "material-prices"],
+  "icon": "./assets/pinpoint.png",
+  "privacyPolicyUrl": "https://www.pinpointanalytics.ai/privacy-policy",
+  "termsOfServiceUrl": "https://www.pinpointanalytics.ai/terms-and-conditions"
+}

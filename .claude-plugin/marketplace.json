@@ -1,0 +1,13 @@
+{
+  "name": "pinpoint-analytics",
+  "description": "Pinpoint Analytics plugins for construction bidding and estimating.",
+  "owner": { "name": "PinPoint Analytics, Inc." },
+  "plugins": [
+    {
+      "name": "pinpoint",
+      "source": "./plugins/pinpoint",
+      "description": "Analyze construction bids and prepare estimates in Pinpoint.",
+      "category": "productivity"
+    }
+  ]
+}
