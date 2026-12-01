@@ -1,7 +1,7 @@
 {
   "name": "pinpoint",
   "displayName": "Pinpoint",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Explore historical construction bids, compare material prices, and prepare and review estimates in Pinpoint.",
   "author": { "name": "PinPoint Analytics, Inc.", "url": "https://www.pinpointanalytics.ai" },
   "homepage": "https://app.pinpointanalytics.ai",
