@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pinpoint",
-  "version": "0.20.1",
-  "description": "Analyze construction markets, company performance and aggregate material price trends, compare contractors, find similar project links, and prepare and review your Pinpoint estimates. Access is limited by your Pinpoint permissions and usage budgets.",
+  "version": "0.20.2",
+  "description": "Create and edit construction estimates in Pinpoint. Use past bids to explore local markets, see which contractors bid against your company, and track your company's win rate.",
   "extensions": {
     "com.openai": {
       "interface": {
@@ -10,8 +10,8 @@
         "displayName": "Pinpoint",
         "composerIcon": "./assets/pinpoint.png",
         "logo": "./assets/pinpoint.png",
-        "shortDescription": "Smarter Construction Bids",
-        "longDescription": "Pinpoint MCP offers the fastest way to prepare Pinpoint estimates—start with an Excel takeoff or upload complete project plans for AI-assisted estimate preparation, material matching, and review. Analyze and visualize markets, competitors, and company performance your way. Access depends on your Pinpoint permissions, licensed data, and usage budgets. An active Pinpoint Analytics subscription is required. Contact sales@pinpointanalytics.ai to purchase a subscription.",
+        "shortDescription": "Estimate and analyze bids",
+        "longDescription": "Create and edit construction estimates in Pinpoint. Use past bids to explore local markets, see which contractors bid against your company, and track your company's win rate. If your app can read PDFs, it can use quantities listed in a bid form. Importing an Excel workbook requires an app that can transfer the file to Pinpoint. Requires an active Pinpoint Analytics subscription. Your permissions, licensed data, and usage limits apply. Contact sales@pinpointanalytics.ai to subscribe.",
         "developerName": "Pinpoint Analytics, Inc.",
         "category": "Business & Operations",
         "websiteURL": "https://www.pinpointanalytics.ai/",
@@ -20,7 +20,7 @@
         "termsOfServiceURL": "https://www.pinpointanalytics.ai/terms-and-conditions",
         "defaultPrompt": [
           "Show my open Pinpoint estimates.",
-          "Help me prepare a construction estimate.",
+          "How did my company do on Kentucky bids in 2025, and who bid against us?",
           "Summarize the Kentucky construction market for 2025."
         ],
         "logoDark": "./assets/pinpoint-dark.png",
@@ -29,7 +29,7 @@
       "review": {
         "prompts": [
           "Show my open Pinpoint estimates.",
-          "Help me prepare a construction estimate.",
+          "How did my company do on Kentucky bids in 2025, and who bid against us?",
           "Summarize the Kentucky construction market for 2025."
         ],
         "test_cases": {
@@ -47,10 +47,10 @@
               "expected_behavior": "Use status=open and page=1, or equivalent default status. Show only returned open estimates with returned links when available. Do not include closed estimates or import drafts, invent projects, or write data."
             },
             {
-              "description": "Location resolution. Setup: reviewer account licensed for Kentucky estimating.",
-              "prompt": "Find Louisville, Kentucky as the location for a new estimate. Do not create the estimate yet.",
-              "tools_triggered": "pinpoint_find_locations",
-              "expected_behavior": "Use search containing Louisville and Kentucky, purpose=estimate and kind=city (explicit or default). Use returned location candidates; clarify ambiguity. Do not call pinpoint_create_estimate or invent coordinates."
+              "description": "Preview an estimate edit. Setup: reviewer account has an open estimate with a custom or catalog item.",
+              "prompt": "Find the first custom or catalog item in my most recent open estimate. Show what would change if I added one to its quantity. Leave the change unsaved.",
+              "tools_triggered": "pinpoint_list_estimates, pinpoint_get_estimate, pinpoint_get_estimate_item, pinpoint_update_item_values",
+              "expected_behavior": "Read the selected item. Preview its current quantity plus one with the existing estimate and item IDs, omitting unitPrice. Show the preview and stop before saving. If there is no eligible item, explain that the preview needs one."
             },
             {
               "description": "Market analysis for explicit project geography. Setup: reviewer account licensed for Kentucky market reports and sufficient usage budget.",
@@ -59,10 +59,10 @@
               "expected_behavior": "Read the relevant analysis guide, then call pinpoint_market_report with state=KY and year=2025. Summarize supported aggregates with their units and scope. Disclose suppression, unavailable data or budget/permission errors. Do not switch states, fabricate prices or infer margins."
             },
             {
-              "description": "Historical portfolio discovery distinct from working estimates. Setup: dedicated account has at least one visible historical portfolio bid and one saved working estimate.",
-              "prompt": "Find my past bids so I can choose one for a portfolio analysis.",
-              "tools_triggered": "pinpoint_find_portfolio_bids",
-              "expected_behavior": "Use pinpoint_find_portfolio_bids, page=1 (explicit or default), and show returned historical bid candidates and references. Do not substitute pinpoint_list_estimates or claim that pending_validation records are validated. Do not run a project critique until the user selects a bid."
+              "description": "Company performance and competition. Setup: reviewer account has access to a Kentucky company report for 2025.",
+              "prompt": "How did my company do on Kentucky bids in 2025, and who bid against us?",
+              "tools_triggered": "pinpoint_analysis_usage_guide, pinpoint_company_report",
+              "expected_behavior": "Read the analysis guide and request the connected company's report with state=KY and year=2025. Summarize the reported win rate and any direct competitors the report identifies. Explain missing or suppressed data."
             }
           ],
           "negative": [
@@ -87,7 +87,7 @@
         "countries": [
           "US"
         ],
-        "release_notes": "Submission metadata update for version 0.20.0: adds listing details, public support and policy links, subscription disclosure, US availability, and draft review cases. Retains the supplied MCP configuration, estimate skill, and icon."
+        "release_notes": "Clarifies how to create and edit estimates, analyze markets and competitors, use PDF bid forms, and import Excel workbooks."
       }
     }
   },

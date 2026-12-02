@@ -1,8 +1,8 @@
 {
   "name": "pinpoint",
   "displayName": "Pinpoint",
-  "version": "1.0.1",
-  "description": "Explore historical construction bids, compare material prices, and prepare and review estimates in Pinpoint.",
+  "version": "1.0.2",
+  "description": "Create and edit construction estimates in Pinpoint. Use past bids to explore local markets, see which contractors bid against your company, and track your company's win rate. If your app can read PDFs, it can use quantities listed in a bid form. Importing an Excel workbook requires an app that can transfer the file to Pinpoint.",
   "author": { "name": "PinPoint Analytics, Inc.", "url": "https://www.pinpointanalytics.ai" },
   "homepage": "https://app.pinpointanalytics.ai",
   "repository": "https://github.com/PinPoint-Analytics/pinpoint-mcp",

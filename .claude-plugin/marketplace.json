@@ -6,7 +6,7 @@
     {
       "name": "pinpoint",
       "source": "./plugins/pinpoint",
-      "description": "Analyze construction bids and prepare estimates in Pinpoint.",
+      "description": "Create and edit construction estimates in Pinpoint. Use past bids to explore local markets, see which contractors bid against your company, and track your company's win rate.",
       "category": "productivity"
     }
   ]

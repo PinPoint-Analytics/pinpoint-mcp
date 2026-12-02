@@ -1,8 +1,18 @@
-# Pinpoint for Claude
+# Pinpoint for Claude and ChatGPT
 
-Connect Claude to your Pinpoint account to analyze construction bids and prepare estimates. You need access to this private GitHub repository to install from the marketplace, and a Pinpoint account with the appropriate company permissions to use the tools.
+## Claude listing description
+
+Create and edit construction estimates in Pinpoint. Use past bids to explore local markets, see which contractors bid against your company, and track your company's win rate. If your app can read PDFs, it can use quantities listed in a bid form. Importing an Excel workbook requires an app that can transfer the file to Pinpoint.
+
+## ChatGPT listing description
+
+Create and edit construction estimates in Pinpoint. Use past bids to explore local markets, see which contractors bid against your company, and track your company's win rate. If your app can read PDFs, it can use quantities listed in a bid form. Importing an Excel workbook requires an app that can transfer the file to Pinpoint. Requires an active Pinpoint Analytics subscription. Your permissions, licensed data, and usage limits apply. Contact sales@pinpointanalytics.ai to subscribe.
+
+The [Claude package](plugins/pinpoint) includes skills for bid analysis and estimating. The [ChatGPT package](plugins/pinpoint-chatgpt) includes the estimate skill and the app listing and review prompts. Both connect to your Pinpoint account.
 
 ## Install in Claude Code
+
+You need access to this private GitHub repository to install from the marketplace.
 
 Run these commands inside Claude Code:
 
@@ -27,8 +37,8 @@ Choose automatic OAuth client registration if a registration option appears. You
 ## Try it
 
 - “Check my Pinpoint account and tell me what I can do.”
-- “How many New Jersey bid projects had more than four bidders in 2025?”
+- “How did my company do on Kentucky bids in 2025, and who bid against us?”
 - “Show my recent estimates.”
-- “Read this bid form and specification. Prepare the estimate items and show me the proposed changes before saving.”
+- “Show me the quantity and unit price of the hauling item in my estimate. I want to review them before making a change.”
 
 Use `/pinpoint:bid-analysis` or `/pinpoint:estimate` to invoke a bundled skill directly in Claude Code. Production data and permissions come from [Pinpoint](https://app.pinpointanalytics.ai).
